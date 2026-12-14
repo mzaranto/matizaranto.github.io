@@ -459,7 +459,58 @@
         </span>
 
     </footer>
+<div id="fragmentosVideoModal" class="fragmentos-video-modal" aria-hidden="true">
+    <div class="fragmentos-video-box">
+        <button type="button" class="fragmentos-video-close" aria-label="Cerrar">×</button>
+        <iframe
+            id="fragmentosVideoFrame"
+            src=""
+            title="Video de Fragmentos"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("fragmentosVideoModal");
+    const frame = document.getElementById("fragmentosVideoFrame");
+    const closeBtn = modal.querySelector(".fragmentos-video-close");
 
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest(".fragmentos-card-open");
+
+        if (!button) return;
+
+        const videoUrl = button.dataset.youtube;
+        if (!videoUrl) return;
+
+        const separator = videoUrl.includes("?") ? "&" : "?";
+
+        frame.src = videoUrl + separator + "autoplay=1";
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    });
+
+    function closeVideo() {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        frame.src = "";
+        document.body.style.overflow = "";
+    }
+
+    closeBtn.addEventListener("click", closeVideo);
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) closeVideo();
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeVideo();
+    });
+});
+</script>
 
 </body>
 
