@@ -410,7 +410,19 @@
         </article>
 
     </div>
+<div class="fragmentos-pagination">
 
+    <button type="button" id="fragmentos-prev" aria-label="Videos anteriores">
+        &#8592;
+    </button>
+
+    <span id="fragmentos-page-info">1 / 1</span>
+
+    <button type="button" id="fragmentos-next" aria-label="Más videos">
+        &#8594;
+    </button>
+
+</div>
 </section>
 
 
@@ -519,6 +531,58 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") cerrarModal();
     });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = Array.from(
+        document.querySelectorAll(".fragmentos-card")
+    );
+
+    const prevButton = document.getElementById("fragmentos-prev");
+    const nextButton = document.getElementById("fragmentos-next");
+    const pageInfo = document.getElementById("fragmentos-page-info");
+
+    const videosPerPage = 8;
+    let currentPage = 0;
+
+    const totalPages = Math.ceil(cards.length / videosPerPage);
+
+    function showPage() {
+
+        const start = currentPage * videosPerPage;
+        const end = start + videosPerPage;
+
+        cards.forEach((card, index) => {
+            card.style.display =
+                index >= start && index < end ? "" : "none";
+        });
+
+        pageInfo.textContent =
+            (currentPage + 1) + " / " + totalPages;
+
+        prevButton.disabled = currentPage === 0;
+        nextButton.disabled = currentPage >= totalPages - 1;
+
+    }
+
+    prevButton.addEventListener("click", function () {
+        if (currentPage > 0) {
+            currentPage--;
+            showPage();
+        }
+    });
+
+    nextButton.addEventListener("click", function () {
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            showPage();
+        }
+    });
+
+    showPage();
+
 });
 </script>
 </body>
