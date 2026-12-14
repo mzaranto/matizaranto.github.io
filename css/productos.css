@@ -728,3 +728,21 @@
         height: 38px;
     }
 }
+.fragmentos-card-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.fragmentos-modal-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
