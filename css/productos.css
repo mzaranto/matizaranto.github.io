@@ -378,3 +378,353 @@
             }
 
         }
+
+        .login-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 40px 140px;
+}
+
+.login-box {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 55px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.login-box h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.login-box label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8f8a82;
+    margin-bottom: 12px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #e9e5dc;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+.login-box input:focus {
+    border-color: rgba(255,255,255,0.6);
+}
+
+.login-box button {
+    padding: 14px 30px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #e9e5dc;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-box button:hover {
+    background: #e9e5dc;
+    color: #11110f;
+}
+
+.login-error {
+    margin-bottom: 25px;
+    padding: 13px 16px;
+    border: 1px solid rgba(255,100,100,0.35);
+    color: #d8aaa5;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+
+    .login-section {
+        padding: 10px 25px 90px;
+    }
+
+    .login-box {
+        padding: 40px 25px;
+    }
+
+    .login-box h2 {
+        font-size: 32px;
+    }
+
+}
+
+
+/* =========================
+   GALERÍA DE VIDEOS FRAGMENTOS
+========================= */
+
+.fragmentos-library {
+    padding: 120px 6vw 150px;
+    background: #0c0c0b;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.fragmentos-library-header {
+    max-width: 750px;
+    margin-bottom: 60px;
+}
+
+.fragmentos-library-header h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.fragmentos-library-header p {
+    max-width: 600px;
+    color: #99958e;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* GRILLA */
+
+.fragmentos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* TARJETAS */
+
+.fragmentos-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #111110;
+    border: 1px solid rgba(255,255,255,0.10);
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.fragmentos-card:hover {
+    border-color: rgba(185,155,104,0.65);
+    transform: translateY(-5px);
+}
+
+.fragmentos-card-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #050505;
+}
+
+.fragmentos-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.fragmentos-card:hover .fragmentos-card-image img {
+    transform: scale(1.04);
+}
+
+.fragmentos-card-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 50%;
+    background: rgba(12,12,11,0.55);
+    color: #eeeae2;
+    font-size: 19px;
+    padding-left: 3px;
+    transition: all 0.3s ease;
+}
+
+.fragmentos-card:hover .fragmentos-card-play {
+    background: #b99b68;
+    border-color: #b99b68;
+    color: #0c0c0b;
+}
+
+.fragmentos-card-content {
+    padding: 24px 22px 27px;
+}
+
+.fragmentos-card-category {
+    display: block;
+    margin-bottom: 12px;
+    color: #b99b68;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.fragmentos-card-content h3 {
+    margin-bottom: 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.fragmentos-card-content p {
+    color: #99958e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   MODAL DE VIDEO
+========================= */
+
+.fragmentos-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0,0,0,0.92);
+}
+
+.fragmentos-modal.is-open {
+    display: flex;
+}
+
+.fragmentos-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.fragmentos-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.fragmentos-modal-title {
+    color: #eeeae2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 400;
+}
+
+.fragmentos-modal-close {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: transparent;
+    color: #eeeae2;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fragmentos-modal-close:hover {
+    background: #b99b68;
+    border-color: #b99b68;
+    color: #0c0c0b;
+}
+
+.fragmentos-modal-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.5);
+}
+
+.fragmentos-modal-player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* =========================
+   RESPONSIVE GALERÍA
+========================= */
+
+@media (max-width: 1100px) {
+    .fragmentos-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .fragmentos-library {
+        padding: 100px 7vw 110px;
+    }
+
+    .fragmentos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .fragmentos-card-content {
+        padding: 20px 17px 23px;
+    }
+
+    .fragmentos-card-content h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 520px) {
+    .fragmentos-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .fragmentos-card-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .fragmentos-modal {
+        padding: 15px;
+    }
+
+    .fragmentos-modal-header {
+        margin-bottom: 15px;
+    }
+
+    .fragmentos-modal-close {
+        width: 38px;
+        height: 38px;
+    }
+}
