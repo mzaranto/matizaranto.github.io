@@ -262,23 +262,23 @@
                 <div class="fragmentos-card-image">
                     <img
                         src="../img/fragmentos/Nro_paginas.jpg"
-                        alt="Portada del video Obtener el número de página"
+                        alt="Portada del video obtener el número de página"
                         loading="lazy">
 
-                    <span class="fragmentos-play">▶</span>
+                    <span class="fragmentos-card-play">▶</span>
                 </div>
 
             </button>
 
             <div class="fragmentos-card-content">
 
-                <span class="fragmentos-category">REVELACIONES</span>
+                <span class="fragmentos-category">AYUDA</span>
 
-                <h3>Una palabra, una revelación</h3>
+                <h3>Obtener el número de página</h3>
 
                 <p>
-                    Una idea para transformar una elección
-                    aparentemente libre en un momento imposible.
+                   Dos métodos para obtener el número de página en la que se 
+                   encuentra el espectador y así conocer información útil.
                 </p>
 
             </div>
@@ -459,59 +459,58 @@
         </span>
 
     </footer>
-<div id="fragmentosVideoModal" class="fragmentos-video-modal" aria-hidden="true">
-    <div class="fragmentos-video-box">
-        <button type="button" class="fragmentos-video-close" aria-label="Cerrar">×</button>
-        <iframe
-            id="fragmentosVideoFrame"
-            src=""
-            title="Video de Fragmentos"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen>
-        </iframe>
-    </div>
-</div>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    const modal = document.getElementById("fragmentosVideoModal");
-    const frame = document.getElementById("fragmentosVideoFrame");
-    const closeBtn = modal.querySelector(".fragmentos-video-close");
+    const modal = document.getElementById("fragmentosModal");
+    const player = document.getElementById("fragmentosModalPlayer");
+    const title = document.getElementById("fragmentosModalTitle");
+    const close = modal.querySelector(".fragmentos-modal-close");
 
-    document.addEventListener("click", function (event) {
-        const button = event.target.closest(".fragmentos-card-open");
+    document.querySelectorAll(".fragmentos-card-open").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const videoUrl = button.dataset.youtube;
+            const videoTitle = button.dataset.title || "Video de Fragmentos";
 
-        if (!button) return;
+            if (!videoUrl || videoUrl.startsWith("ID_VIDEO")) return;
 
-        const videoUrl = button.dataset.youtube;
-        if (!videoUrl) return;
+            const videoId = new URL(videoUrl).pathname.split("/").pop();
 
-        const separator = videoUrl.includes("?") ? "&" : "?";
+            title.textContent = videoTitle;
 
-        frame.src = videoUrl + separator + "autoplay=1";
-        modal.classList.add("active");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
+            player.innerHTML = `
+                <iframe
+                    src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+                    title="${videoTitle}"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            `;
+
+            modal.classList.add("is-open");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        });
     });
 
-    function closeVideo() {
-        modal.classList.remove("active");
+    function cerrarModal() {
+        modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
-        frame.src = "";
+        player.innerHTML = "";
         document.body.style.overflow = "";
     }
 
-    closeBtn.addEventListener("click", closeVideo);
+    close.addEventListener("click", cerrarModal);
 
     modal.addEventListener("click", function (event) {
-        if (event.target === modal) closeVideo();
+        if (event.target === modal) cerrarModal();
     });
 
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") closeVideo();
+        if (event.key === "Escape") cerrarModal();
     });
 });
 </script>
-
 </body>
 
 </html>
