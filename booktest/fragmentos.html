@@ -221,36 +221,220 @@
 
      <!-- PROXIMAMENTE -->
 
-    <section class="tutorial">
+   <!-- GALERÍA DE IDEAS Y TUTORIALES -->
 
-        <div class="tutorial-header">
+<section class="fragmentos-library" id="ideas-fragmentos">
 
-            <div class="eyebrow">
-                PRÓXIMAMENTE
+    <div class="fragmentos-library-header">
+
+        <div class="eyebrow">UN ESPACIO PARA EXPLORAR</div>
+
+        <h2>Ideas para ir más allá.</h2>
+
+        <p>
+            Nuevas propuestas, recursos y formas de trabajar
+            con Fragmentos. Ideas para inspirarte, experimentar
+            y descubrir todo lo que puede surgir a partir de un libro.
+        </p>
+
+    </div>
+
+    <div class="fragmentos-grid">
+
+        <!-- VIDEO 1 -->
+
+        <article class="fragmentos-card">
+
+            <button
+                class="fragmentos-card-open"
+                type="button"
+                data-youtube="ID_VIDEO_1"
+                data-title="Una palabra, una revelación"
+                aria-label="Reproducir Una palabra, una revelación">
+
+                <div class="fragmentos-card-image">
+                    <img
+                        src="../img/fragmentos/portadas/idea-01.jpg"
+                        alt="Portada del video Una palabra, una revelación"
+                        loading="lazy">
+
+                    <span class="fragmentos-play">▶</span>
+                </div>
+
+            </button>
+
+            <div class="fragmentos-card-content">
+
+                <span class="fragmentos-category">REVELACIONES</span>
+
+                <h3>Una palabra, una revelación</h3>
+
+                <p>
+                    Una idea para transformar una elección
+                    aparentemente libre en un momento imposible.
+                </p>
+
             </div>
 
-            <h2>
-                Fragmentos sigue creciendo.
-            </h2>
+        </article>
 
-            <p>
-                Este espacio estará dedicado a compartir
-                nuevas ideas y posibilidades a partir de
-                Fragmentos.
 
-                Vas a encontrar propuestas de presentación,
-                tutoriales, revelaciones, predicciones,
-                juegos y rutinas para explorar diferentes
-                maneras de aprovechar el libro.
+        <!-- VIDEO 2 -->
 
-                Porque un mismo material puede dar lugar
-                a muchas ideas. Y algunas de ellas todavía
-                están por descubrirse.
-            </p>
+        <article class="fragmentos-card">
+
+            <button
+                class="fragmentos-card-open"
+                type="button"
+                data-youtube="ID_VIDEO_2"
+                data-title="El poder de una predicción"
+                aria-label="Reproducir El poder de una predicción">
+
+                <div class="fragmentos-card-image">
+                    <img
+                        src="../img/fragmentos/portadas/idea-02.jpg"
+                        alt="Portada del video El poder de una predicción"
+                        loading="lazy">
+
+                    <span class="fragmentos-play">▶</span>
+                </div>
+
+            </button>
+
+            <div class="fragmentos-card-content">
+
+                <span class="fragmentos-category">PREDICCIONES</span>
+
+                <h3>El poder de una predicción</h3>
+
+                <p>
+                    Una propuesta para explorar las posibilidades
+                    de las predicciones con Fragmentos.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- VIDEO 3 -->
+
+        <article class="fragmentos-card">
+
+            <button
+                class="fragmentos-card-open"
+                type="button"
+                data-youtube="ID_VIDEO_3"
+                data-title="Ideas para presentar Fragmentos"
+                aria-label="Reproducir Ideas para presentar Fragmentos">
+
+                <div class="fragmentos-card-image">
+                    <img
+                        src="../img/fragmentos/portadas/idea-03.jpg"
+                        alt="Portada del video Ideas para presentar Fragmentos"
+                        loading="lazy">
+
+                    <span class="fragmentos-play">▶</span>
+                </div>
+
+            </button>
+
+            <div class="fragmentos-card-content">
+
+                <span class="fragmentos-category">PRESENTACIÓN</span>
+
+                <h3>Ideas para presentar Fragmentos</h3>
+
+                <p>
+                    Diferentes enfoques para incorporar el libro
+                    a una presentación de mentalismo.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- VIDEO 4 -->
+
+        <article class="fragmentos-card">
+
+            <button
+                class="fragmentos-card-open"
+                type="button"
+                data-youtube="ID_VIDEO_4"
+                data-title="Construcción de una rutina"
+                aria-label="Reproducir Construcción de una rutina">
+
+                <div class="fragmentos-card-image">
+                    <img
+                        src="../img/fragmentos/portadas/idea-04.jpg"
+                        alt="Portada del video Construcción de una rutina"
+                        loading="lazy">
+
+                    <span class="fragmentos-play">▶</span>
+                </div>
+
+            </button>
+
+            <div class="fragmentos-card-content">
+
+                <span class="fragmentos-category">RUTINAS</span>
+
+                <h3>Construcción de una rutina</h3>
+
+                <p>
+                    Recursos e ideas para crear una experiencia
+                    propia a partir de Fragmentos.
+                </p>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- MODAL DE YOUTUBE -->
+
+<div
+    class="fragmentos-modal"
+    id="fragmentosModal"
+    aria-hidden="true">
+
+    <div
+        class="fragmentos-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="fragmentosModalTitle">
+
+        <div class="fragmentos-modal-header">
+
+            <h3
+                class="fragmentos-modal-title"
+                id="fragmentosModalTitle">
+                Video
+            </h3>
+
+            <button
+                class="fragmentos-modal-close"
+                type="button"
+                aria-label="Cerrar video">
+                ×
+            </button>
 
         </div>
 
-    </section>
+        <div
+            class="fragmentos-modal-player"
+            id="fragmentosModalPlayer">
+        </div>
+
+    </div>
+
+</div>
 
     <!-- CIERRE -->
 
