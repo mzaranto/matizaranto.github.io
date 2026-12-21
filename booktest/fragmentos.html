@@ -226,14 +226,8 @@
 
         <div class="video" id="tutorial"><iframe width="560" height="315" src="https://www.youtube.com/embed/lWiZhnyKpEQ?si=7sGOoqO8i78CLVqc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
 
-        </iframe>     
-        <div class="indice">
-            <h3>Indice del video</h3>
-            <a onclick="irAlMinuto(0)">00:00 - Introducción</a>
-            <a onclick="irAlMinuto(90)">01:30 - Primer tema</a>
-            <a onclick="irAlMinuto(245)">04:05 - Segundo tema</a>
-            <a onclick="irAlMinuto(610)">10:10 - Conclusión</a>
-        </div>
+        </iframe>
+    
     </div>
 
 
@@ -866,14 +860,6 @@
 
     </footer>
 
-  <script>
-    const videoId = "lWiZhnyKpEQ";
-    const iframe = document.getElementById("reproductor");
-
-    function irAlMinuto(segundos) {
-      iframe.src = `https://youtube.com{videoId}?start=${segundos}&autoplay=1`;
-    }
-  </script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const modal = document.getElementById("fragmentosModal");
