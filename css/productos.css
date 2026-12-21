@@ -918,3 +918,14 @@ html {
     font-size: 13px;
     opacity: 0.7;
 }
+
+ .indice a {
+      display: block;
+      margin: 8px 0;
+      color: #0066cc;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .indice a:hover {
+      text-decoration: underline;
+    }
