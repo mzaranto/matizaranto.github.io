@@ -924,142 +924,226 @@ html {
    NEWSLETTER - FRAGMENTOS
 ===================================== */
 
+/* =========================================
+   NEWSLETTER - FRAGMENTOS
+   DISEÑO EDITORIAL PREMIUM
+========================================= */
+
 .fragmentos-newsletter {
     width: 100%;
-    padding: 100px 25px;
+    padding: 90px 25px 100px;
     background: #ffffff;
-    text-align: center;
     color: #292929;
+    text-align: center;
+    position: relative;
 }
 
 .fragmentos-newsletter-content {
     width: 100%;
-    max-width: 650px;
+    max-width: 680px;
     margin: 0 auto;
 }
 
+/* Identidad */
+
 .fragmentos-newsletter .eyebrow {
     color: #a18b62;
-    margin-bottom: 22px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    margin-bottom: 23px;
 }
+
+/* Título */
 
 .fragmentos-newsletter h2 {
     color: #242424;
-    margin: 0 0 22px;
-    font-size: clamp(32px, 4vw, 46px);
+    margin: 0 0 20px;
+    font-size: clamp(34px, 3.7vw, 45px);
     font-weight: 400;
-    line-height: 1.2;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
 }
+
+/* Descripción */
 
 .fragmentos-newsletter-text {
     color: #555555;
     max-width: 550px;
-    margin: 0 auto 12px;
-    font-size: 16px;
-    line-height: 1.8;
+    margin: 0 auto 13px;
+    font-size: 15px;
+    line-height: 1.85;
+    font-weight: 400;
 }
 
 .fragmentos-newsletter-subtext {
     color: #777777;
-    margin: 0 auto 35px;
-    font-size: 14px;
+    margin: 0 auto 36px;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
+/* Formulario */
+
 .fragmentos-newsletter-form {
-    max-width: 480px;
+    width: 100%;
+    max-width: 460px;
     margin: 0 auto;
     text-align: left;
 }
 
 .fragmentos-newsletter-field {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 .fragmentos-newsletter-field label {
     display: block;
     color: #333333;
-    margin-bottom: 8px;
+    margin-bottom: 9px;
     font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
 }
 
 .fragmentos-newsletter-field label span {
     color: #888888;
+    font-weight: 400;
 }
 
 .fragmentos-newsletter-field input {
+    display: block;
     width: 100%;
-    height: 52px;
-    padding: 0 16px;
-    border: 1px solid #d5d5d5;
+    height: 54px;
+    padding: 0 17px;
+    border: 1px solid #d8d8d8;
     border-radius: 0;
     background: #ffffff;
     color: #292929;
-    font: inherit;
+    font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.25s ease;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
 .fragmentos-newsletter-field input::placeholder {
-    color: #999999;
+    color: #a0a0a0;
 }
 
 .fragmentos-newsletter-field input:focus {
-    border-color: #8c7958;
+    border-color: #9b875e;
+    box-shadow: 0 0 0 2px rgba(161, 139, 98, 0.08);
 }
+
+/* Consentimiento */
 
 .fragmentos-newsletter-consent {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    margin: 8px 0 25px;
+    gap: 11px;
+   margin: 12px 0 32px;
     color: #666666;
     font-size: 12px;
-    line-height: 1.6;
+    line-height: 1.7;
     cursor: pointer;
 }
 
 .fragmentos-newsletter-consent input {
-    margin-top: 3px;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    margin: 3px 0 0;
     accent-color: #292929;
+    cursor: pointer;
 }
+
+/* Botón */
 
 .fragmentos-newsletter-button {
     display: block;
     width: 100%;
-    min-height: 54px;
+    min-height: 57px;
+    padding: 15px 20px;
     border: 1px solid #292929;
+    border-radius: 0;
     background: #292929;
     color: #ffffff;
-    font-size: 12px;
-    letter-spacing: 0.12em;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
 }
 
 .fragmentos-newsletter-button:hover {
     background: #ffffff;
     color: #292929;
+    border-color: #292929;
 }
+
+.fragmentos-newsletter-button:focus-visible {
+    outline: 2px solid #a18b62;
+    outline-offset: 4px;
+}
+
+/* Confirmación */
+
+#newsletter-message {
+    min-height: 20px;
+    color: #555555;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Nota inferior */
 
 .fragmentos-newsletter-note {
     display: block;
-    margin-top: 18px;
-    color: #888888;
+    margin-top: 22px;
+    color: #929292;
     font-size: 11px;
+    letter-spacing: 0.015em;
 }
 
+/* Adaptación móvil */
+
 @media (max-width: 600px) {
+
     .fragmentos-newsletter {
-        padding: 75px 22px;
+        padding: 72px 23px 80px;
+    }
+
+    .fragmentos-newsletter .eyebrow {
+        font-size: 8px;
+        letter-spacing: 0.22em;
+        margin-bottom: 19px;
     }
 
     .fragmentos-newsletter h2 {
-        font-size: 34px;
+        font-size: 35px;
+        margin-bottom: 18px;
     }
 
     .fragmentos-newsletter-text {
         font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .fragmentos-newsletter-subtext {
+        font-size: 12px;
+        margin-bottom: 30px;
+    }
+
+    .fragmentos-newsletter-field input {
+        height: 52px;
+    }
+
+    .fragmentos-newsletter-button {
+        min-height: 55px;
+        font-size: 10px;
     }
 }
