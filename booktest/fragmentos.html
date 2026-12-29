@@ -848,7 +848,8 @@
 
 
 <!-- NOVEDADES Y CONTACTO -->
-<section class="fragmentos-newsletter" id="novedades" id="novedades">
+
+<section class="fragmentos-newsletter" id="novedades">
 
     <div class="fragmentos-newsletter-content">
 
@@ -865,78 +866,92 @@
             Dejanos tu correo y te enviaremos novedades ocasionalmente.
         </p>
 
-        
-<form class="fragmentos-newsletter-form"
-      action="https://script.google.com/macros/s/AKfycbwCZEyw3wjEwNZ13jEqZXwaqB3uPE96aInar95zWQBEZR3NOn4Vqm5ukC0ktMfj__XD/exec"
-      method="POST"
-      target="newsletter-frame"
-      onsubmit="document.getElementById('newsletter-message').textContent='Enviando...';">
-<div style="display:none;">
-    <label>No completar este campo</label>
-    <input type="text" name="website" tabindex="-1" autocomplete="off">
-</div>
-    <!-- Configuración del email -->
-    <input type="hidden" name="_subject"
-           value="Nueva suscripción a novedades - Fragmentos">
+        <form class="fragmentos-newsletter-form"
+              id="fragmentos-newsletter-form"
+              action="https://script.google.com/macros/s/AKfycbwCZEyw3wjEwNZ13jEqZXwaqB3uPE96aInar95zWQBEZR3NOn4Vqm5ukC0ktMfj__XD/exec"
+              method="POST"
+              target="newsletter-frame">
 
-    <input type="hidden" name="_template" value="table">
+            <!-- Protección antispam -->
+            <div style="display:none;">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
 
-    <!-- Protección básica contra spam -->
-    <input type="text" name="_honey"
-           style="display:none" tabindex="-1" autocomplete="off">
+            <div class="fragmentos-newsletter-field">
+                <label for="newsletter-name">
+                    Nombre <span>(opcional)</span>
+                </label>
+                <input type="text"
+                       id="newsletter-name"
+                       name="nombre"
+                       placeholder="Tu nombre">
+            </div>
 
-    <div class="fragmentos-newsletter-field">
-        <label for="newsletter-name">
-            Nombre <span>(opcional)</span>
-        </label>
-        <input type="text"
-               id="newsletter-name"
-               name="nombre"
-               placeholder="Tu nombre">
-    </div>
+            <div class="fragmentos-newsletter-field">
+                <label for="newsletter-email">Email *</label>
+                <input type="email"
+                       id="newsletter-email"
+                       name="email"
+                       placeholder="tu@email.com"
+                       required>
+            </div>
 
-    <div class="fragmentos-newsletter-field">
-        <label for="newsletter-email">Email *</label>
-        <input type="email"
-               id="newsletter-email"
-               name="email"
-               placeholder="tu@email.com"
-               required>
-    </div>
+            <label class="fragmentos-newsletter-consent">
+                <input type="checkbox"
+                       name="consentimiento"
+                       value="si"
+                       required>
+                <span>
+                    Acepto recibir novedades y comunicaciones sobre productos
+                    y lanzamientos de Mati Zaranto.
+                </span>
+            </label>
 
-    <label class="fragmentos-newsletter-consent">
-        <input type="checkbox"
-               name="consentimiento"
-               value="Acepto recibir novedades"
-               required>
-        <span>
-            Acepto recibir novedades y comunicaciones sobre productos
-            y lanzamientos de Mati Zaranto.
-        </span>
-    </label>
+            <button type="submit" class="fragmentos-newsletter-button">
+                Quiero recibir novedades
+            </button>
 
-    <button type="submit" class="fragmentos-newsletter-button">
-        Quiero recibir novedades
-    </button>
+        </form>
 
-</form>
-<iframe
-    name="newsletter-frame"
-    id="newsletter-frame"
-    style="display:none;">
-</iframe>
+        <iframe
+            name="newsletter-frame"
+            id="newsletter-frame"
+            style="display:none;">
+        </iframe>
 
-<p id="newsletter-message"
-   style="text-align:center; margin-top:15px; color:#555; font-size:13px;">
-</p>
+        <p id="newsletter-message"
+           style="text-align:center; margin-top:15px; color:#555; font-size:13px;">
+        </p>
 
         <span class="fragmentos-newsletter-note">
             Sin spam. Solo novedades y nuevos recursos.
         </span>
 
     </div>
-
 </section>
+
+<script>
+(function () {
+    const form = document.getElementById('fragmentos-newsletter-form');
+    const frame = document.getElementById('newsletter-frame');
+    const message = document.getElementById('newsletter-message');
+
+    let enviando = false;
+
+    form.addEventListener('submit', function () {
+        enviando = true;
+        message.textContent = 'Enviando...';
+    });
+
+    frame.addEventListener('load', function () {
+        if (!enviando) return;
+
+        enviando = false;
+        message.textContent = 'Solicitud procesada. ¡Gracias por tu interés!';
+        form.reset();
+    });
+})();
+</script>
 
 
 
