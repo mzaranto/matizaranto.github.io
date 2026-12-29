@@ -919,3 +919,147 @@ html {
     opacity: 0.7;
 }
 
+
+/* =====================================
+   NEWSLETTER - FRAGMENTOS
+===================================== */
+
+.fragmentos-newsletter {
+    width: 100%;
+    padding: 100px 25px;
+    background: #ffffff;
+    text-align: center;
+    color: #292929;
+}
+
+.fragmentos-newsletter-content {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.fragmentos-newsletter .eyebrow {
+    color: #a18b62;
+    margin-bottom: 22px;
+}
+
+.fragmentos-newsletter h2 {
+    color: #242424;
+    margin: 0 0 22px;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.fragmentos-newsletter-text {
+    color: #555555;
+    max-width: 550px;
+    margin: 0 auto 12px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.fragmentos-newsletter-subtext {
+    color: #777777;
+    margin: 0 auto 35px;
+    font-size: 14px;
+}
+
+.fragmentos-newsletter-form {
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.fragmentos-newsletter-field {
+    margin-bottom: 20px;
+}
+
+.fragmentos-newsletter-field label {
+    display: block;
+    color: #333333;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.fragmentos-newsletter-field label span {
+    color: #888888;
+}
+
+.fragmentos-newsletter-field input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #d5d5d5;
+    border-radius: 0;
+    background: #ffffff;
+    color: #292929;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease;
+}
+
+.fragmentos-newsletter-field input::placeholder {
+    color: #999999;
+}
+
+.fragmentos-newsletter-field input:focus {
+    border-color: #8c7958;
+}
+
+.fragmentos-newsletter-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 8px 0 25px;
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.fragmentos-newsletter-consent input {
+    margin-top: 3px;
+    accent-color: #292929;
+}
+
+.fragmentos-newsletter-button {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid #292929;
+    background: #292929;
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fragmentos-newsletter-button:hover {
+    background: #ffffff;
+    color: #292929;
+}
+
+.fragmentos-newsletter-note {
+    display: block;
+    margin-top: 18px;
+    color: #888888;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .fragmentos-newsletter {
+        padding: 75px 22px;
+    }
+
+    .fragmentos-newsletter h2 {
+        font-size: 34px;
+    }
+
+    .fragmentos-newsletter-text {
+        font-size: 14px;
+    }
+}
